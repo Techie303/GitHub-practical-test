@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: expense-tracker-api
+    runtime: node
+    plan: free
+    rootDir: expense-tracker/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        sync: false # Set to your Vercel URL, e.g. https://your-app.vercel.app
+      - key: MONGODB_URI
+        sync: false # Set your MongoDB Atlas URI in the Render dashboard only
+      - key: JWT_SECRET
+        generateValue: true # Render generates a secure random secret automatically
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: COOKIE_SAME_SITE
+        value: lax # Use "none" only if calling Render directly without a Vercel /api rewrite
