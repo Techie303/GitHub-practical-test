@@ -1,32 +1,39 @@
-# Personal Expense Tracker — Project Plan (Phase 1)
+# LedgerLeaf — Personal Expense Tracker
 
-A simple, beginner-friendly full-stack web application for tracking personal expenses.
+A clean, beginner-friendly full-stack web application for tracking personal income, expenses, budgets, and reports.
+
+## Live Preview
+
+- **Frontend Preview (Vercel):** https://expense-tracker-frontend-six-chi.vercel.app
+- **Source Code:** https://github.com/Techie303/GitHub-practical-test/tree/main/expense-tracker
+- **Database:** MongoDB Atlas (`expense-tracker-cluster`, provisioned and ready)
+- **Backend API (Render):** Ready to deploy via [`render.yaml`](./render.yaml) — see [`DEPLOYMENT.md`](./DEPLOYMENT.md) to finish connecting Render and enable live sign-in/sign-up.
 
 ## Tech Stack
 
-- **Frontend:** React + Vite + Tailwind CSS
-- **Backend:** Node.js + Express
-- **Database:** MongoDB Atlas (via Mongoose)
+- **Frontend:** React + Vite + Tailwind CSS + Lucide Icons + Recharts
+- **Backend:** Node.js + Express + Mongoose + bcryptjs + JWT (HTTP-only cookies) + Helmet + Rate Limiting
+- **Database:** MongoDB Atlas
 
-## Current Status: Phase 1 (Planning & Initial Setup)
+## Features
 
-This phase sets up the folder structure, initial configuration files, and dependencies only. Application features (expense CRUD, categories, filtering, charts, etc.) will be built in upcoming phases.
+- Secure user registration, login, logout, and HTTP-only cookie sessions
+- Financial dashboard with Total Balance, Total Income, Total Expenses, Expense Overview chart, Monthly Spending chart, and Recent Transactions
+- Full transaction history with add, edit, delete, search, date range, category, and type filters
+- Built-in and custom per-user categories with monthly budget progress tracking
+- Reports with 3M / 6M / 12M summaries, savings rate, category breakdown, and monthly summary table
+- Settings persisted in MongoDB (name, currency, monthly budget goal)
+- Responsive layout across desktop, tablet, and mobile
 
-## Planned Phases
-
-1. **Phase 1 (Current):** Project planning, folder structure, initial config, and dependency setup.
-2. **Phase 2:** Connect backend to MongoDB Atlas and create the Expense model and REST API routes (`GET`, `POST`, `PUT`, `DELETE`).
-3. **Phase 3:** Build the frontend UI (add/edit/delete expenses, expense list, and basic summary).
-4. **Phase 4:** Add helpful polish (categories, filtering, validation, error states, and responsive layout).
-
-## Running the Project Locally
+## Running Locally
 
 ### 1. Start the Backend
 
 ```bash
 cd expense-tracker/backend
 cp .env.example .env
-# Add your MongoDB Atlas connection string to .env in Phase 2
+# Add your real MongoDB Atlas MONGODB_URI and a strong JWT_SECRET to .env
+npm install
 npm run dev
 ```
 
@@ -39,6 +46,7 @@ In a second terminal window:
 ```bash
 cd expense-tracker/frontend
 cp .env.example .env
+npm install
 npm run dev
 ```
 
