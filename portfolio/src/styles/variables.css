@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Design System Tokens — Light Theme Visual Identity
+   Minimal, modern, and professional palette for recruiter credibility.
+   ========================================================================== */
+
+:root {
+  /* --- Core Palette (Light Theme) --- */
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F4F4F5;
+  --color-surface-hover: #F5F5F5;
+
+  --color-text: #171717;
+  --color-text-secondary: #737373;
+  --color-text-muted: #525252;
+  --color-text-subtle: #A3A3A3;
+
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-active: #1E40AF;
+  --color-accent-soft: #EFF6FF;
+  --color-accent-border: #BFDBFE;
+  --color-accent-contrast: #FFFFFF;
+
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+  --color-border-subtle: #F0F0F2;
+
+  /* --- Typography --- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 2.75rem;     /* 44px */
+
+  /* Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.7;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.03em;
+  --tracking-wider: 0.06em;
+
+  /* Readable Paragraph Measure */
+  --measure-prose: 65ch;
+
+  /* --- Spacing Scale (4px base) --- */
+  --space-1: 0.25rem;      /* 4px */
+  --space-2: 0.5rem;       /* 8px */
+  --space-3: 0.75rem;      /* 12px */
+  --space-4: 1rem;         /* 16px */
+  --space-5: 1.25rem;      /* 20px */
+  --space-6: 1.5rem;       /* 24px */
+  --space-8: 2rem;         /* 32px */
+  --space-10: 2.5rem;      /* 40px */
+  --space-12: 3rem;        /* 48px */
+  --space-16: 4rem;        /* 64px */
+  --space-20: 5rem;        /* 80px */
+  --space-24: 6rem;        /* 96px */
+
+  /* --- Container Widths & Layout --- */
+  --container-narrow: 720px;
+  --container-max: 1080px;
+  --container-wide: 1200px;
+  --container-padding: var(--space-8);
+  --header-height: 64px;
+  --section-padding-y: var(--space-20);
+
+  /* --- Breakpoint Reference Tokens ---
+   * CSS @media rules cannot evaluate var() directly.
+   * Keep these values synchronized with media queries and
+   * BREAKPOINTS in src/config/breakpoints.js:
+   *   Mobile:  < 768px  (compact phones < 640px)
+   *   Tablet:  768px – 1023px
+   *   Desktop: >= 1024px (wide >= 1280px)
+   */
+  --bp-mobile: 640px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1280px;
+
+  /* --- Restrained Border Radii --- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-pill: 9999px;
+
+  /* --- Subtle Neutral Shadows --- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+
+  /* --- Focus Ring --- */
+  --focus-ring-color: var(--color-accent);
+  --focus-ring-offset: 2px;
+
+  /* --- Transitions (Subtle & Fast) --- */
+  --transition-fast: 140ms ease;
+  --transition-base: 180ms ease;
+
+  /* --- Z-Index Layers --- */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+}
+
+/* Tablet (768px – 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --container-padding: var(--space-6);
+    --section-padding-y: var(--space-16);
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  :root {
+    --container-padding: var(--space-4);
+    --section-padding-y: var(--space-12);
+    --header-height: 60px;
+  }
+}
